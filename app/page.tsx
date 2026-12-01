@@ -138,7 +138,7 @@ export default function Home() {
               Aaysha
             </span>
             <span className="text-[11px] uppercase tracking-[0.22em] text-[#f4ead8]">
-              26 · 12 · 2026
+              24 · 12 · 2026
             </span>
           </div>
         </div>
