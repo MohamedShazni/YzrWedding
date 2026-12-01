@@ -66,14 +66,14 @@ export default function Home() {
           </p>
 
           <div className="flex flex-col items-center" id="invitation-title">
-            <div className="mt-6.25 grid gap-1.25 font-[Georgia,'Times_New_Roman',serif] text-[13px] text-[#7a7d70] max-[620px]:mt-5.25 [&>p]:m-0 [&_strong]:font-normal [&_strong]:text-[#26372d]">
+            <div className="mt-6.25 grid gap-1.25 font-[Georgia,'Times_New_Roman',serif] text-[13px] text-[#7a7d70] max-[620px]:mt-5.25 [&>p]:m-0 [&_strong]:font-normal">
               <p>Request the presence and blessings of</p>
               <div className="my-3 font-serif text-3xl italic text-green-950">
                 <p className="m-0">Alaudeen &amp; 8 Tharkoorihal</p>
               </div>
               <p>At the waleema of their beloved son</p>
             </div>
-            <h1 className="mt-2 font-[Georgia,'Times_New_Roman',serif] text-7xl leading-[0.98] font-normal tracking-[-0.065em] text-[#26372d]">
+            <h1 className="mt-2 font-script text-7xl leading-[0.98] font-normal tracking-[-0.065em] text-[#26372d]">
               Yazar Mohamed
             </h1>
             <div className="mb-6">
@@ -87,7 +87,7 @@ export default function Home() {
               </p>
             </div>
             <FlowerMark />
-            <h1 className="mt-6 font-[Georgia,'Times_New_Roman',serif] text-7xl leading-[0.98] font-normal tracking-[-0.065em] text-[#26372d]">
+            <h1 className="mt-6 font-script text-7xl leading-[0.98] font-normal tracking-[-0.065em] text-[#26372d]">
               Aaysha Shimasha
             </h1>
             <p className="text-xs mt-4 text-[#7a7d70]">
@@ -132,7 +132,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(34_38_30/5%)_42%,rgb(30_35_28/58%)_100%)]" />
           <div className="absolute right-5.5 bottom-13.25 left-5.5 z-2 grid justify-items-center text-center text-[#fffdf8]">
             <span className="text-lg text-black">A day to remember</span>
-            <span className="my-2.75 font-[Georgia,'Times_New_Roman',serif] text-[clamp(34px,4vw,52px)] tracking-[-0.04em]">
+            <span className="my-2.75 font-script text-[clamp(34px,4vw,52px)] tracking-[-0.04em]">
               Yazar{" "}
               <i className="text-[0.75em] font-normal text-[#dfc997]">&amp;</i>{" "}
               Aaysha
@@ -176,7 +176,7 @@ export default function Home() {
                 </span>
               </div>
               <p className="m-0 font-[Georgia,'Times_New_Roman',serif] text-[15px] text-[#26372d]">
-                Saturday, 26 December 2026
+                Thursrday, 24 December 2026
               </p>
               <p className="mt-1.5 mb-0 font-[Georgia,'Times_New_Roman',serif] text-xs italic text-[#7a7d70]">
                 At 7:30 p.m
