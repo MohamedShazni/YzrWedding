@@ -1,6 +1,43 @@
+import type { Metadata } from "next";
 import { MapPinIcon, Clock } from "lucide-react";
 
 const venueSearch = encodeURIComponent("Hotel Sea Green Kalpitiya, Sri Lanka");
+const DEFAULT_GUEST_NAME = "Dear Guest & Family";
+
+type SearchParams = Record<string, string | string[] | undefined>;
+
+function getGuestName(params: SearchParams): string | null {
+  for (const key of ["guest", "name", "to"] as const) {
+    const raw = params[key];
+    const value = Array.isArray(raw) ? raw[0] : raw;
+    const trimmed = value?.trim();
+    if (trimmed) return trimmed;
+  }
+  return null;
+}
+
+export async function generateMetadata({
+  searchParams,
+}: PageProps<"/">): Promise<Metadata> {
+  const guestName = getGuestName(await searchParams);
+
+  if (!guestName) {
+    return {};
+  }
+
+  const title = `Invitation for ${guestName} | Yazar & Aaysha Waleema`;
+  const description = `With joyful hearts, we invite ${guestName} to the Waleema ceremony of Yazar & Aaysha on 24 December 2026 at Hotel Sea Green Kalpitiya.`;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "website",
+    },
+  };
+}
 
 function FlowerMark() {
   return (
@@ -21,7 +58,9 @@ function FlowerMark() {
   );
 }
 
-export default function Home() {
+export default async function Home({ searchParams }: PageProps<"/">) {
+  const guestName = getGuestName(await searchParams) ?? DEFAULT_GUEST_NAME;
+
   return (
     <main className="mx-auto w-[calc(100%-112px)] max-w-340 text-[#26372d] max-[900px]:w-[calc(100%-64px)] max-[900px]:max-w-180 max-[620px]:w-[calc(100%-40px)] max-[620px]:max-w-115">
       <header className="flex min-h-23 items-center justify-between border-b border-[#deddd2] max-[620px]:min-h-18">
@@ -69,7 +108,7 @@ export default function Home() {
             <div className="mt-6.25 grid gap-1.25 font-[Georgia,'Times_New_Roman',serif] text-[13px] text-[#7a7d70] max-[620px]:mt-5.25 [&>p]:m-0 [&_strong]:font-normal">
               <p>Request the presence and blessings of</p>
               <div className="my-3 font-serif text-3xl italic text-green-950">
-                <p className="m-0">Alaudeen &amp; 8 Tharkoorihal</p>
+                <p className="m-0">{guestName}</p>
               </div>
               <p>At the waleema of their beloved son</p>
             </div>
